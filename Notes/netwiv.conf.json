@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "project": "App.csproj",
+  "assetsDirectory": "wwwroot",
+  "frontendContractDirectory": null,
+  "beforeBuild": null,
+  "devServer": null,
+  "application": {
+    "identifier": "org.netwiv.samples.notes",
+    "name": "NetWiv Notes",
+    "version": "1.0.0",
+    "publisher": "NetWiv",
+    "description": "Seven desktop tutorials",
+    "executableName": "NetWivNotes",
+    "windowsIcon": null,
+    "linuxIcon": null,
+    "macOSIcon": null,
+    "integration": {
+      "protocols": [],
+      "fileAssociations": [],
+      "autostart": null,
+      "windowsNotificationShortcut": false
+    }
+  },
+  "deployment": {
+    "formats": [],
+    "resources": [],
+    "license": "Proprietary",
+    "windows": {
+      "scope": "currentUser",
+      "allowDirectorySelection": false,
+      "shortcutName": null,
+      "arguments": [],
+      "workingDirectory": ".",
+      "desktop": null,
+      "startMenu": true,
+      "signCommand": null
+    },
+    "macOS": {
+      "minimumSystemVersion": "12.0",
+      "signingIdentity": null,
+      "entitlements": null
+    },
+    "appImageRuntime": null
+  }
+}

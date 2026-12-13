@@ -1,0 +1,12 @@
+@namespace NotesUI
+@using Microsoft.AspNetCore.Components.Web
+
+<input id="title" maxlength="100" />
+<textarea id="body" maxlength="15890" spellcheck="false"></textarea>
+<button aria-pressed="@(focus ? "true" : "false")" @onclick="() => focus = !focus">
+    Blazor · <span class="focus-label"></span>
+</button>
+
+@code {
+    private bool focus;
+}

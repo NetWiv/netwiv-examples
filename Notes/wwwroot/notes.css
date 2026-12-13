@@ -1,0 +1,63 @@
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+body {
+  --paper:#fffefa; --rail:#f3f2eb; --ink:#242f39; --dim:#63717a; --line:#e5e5dc;
+  --accent:#195e58; --active:#d9e9e0; --on:#fff; --size:17px;
+  background:var(--paper); color:var(--ink); height:100vh; margin:0; display:flex;
+  font:15px/1.55 "Segoe UI","Malgun Gothic",sans-serif; word-break:keep-all
+}
+body[data-theme=dark] {
+  color-scheme:dark; --paper:#1b242a; --rail:#131b21; --ink:#eef1ec; --dim:#a7b6bc;
+  --line:#35434a; --accent:#93d7bd; --active:#25443f; --on:#102e2a
+}
+button,input,textarea { color:inherit; font:inherit; border:1px solid transparent; background:none; padding:8px 12px; border-radius:8px }
+button { cursor:pointer; font-weight:600; font-size:14px; white-space:nowrap }
+button:hover { background:var(--active) }
+button:disabled { opacity:.6; cursor:default }
+.primary,.primary:hover { background:var(--accent); color:var(--on); padding-inline:19px }
+.primary:hover { filter:brightness(1.1) }
+aside,main,article,#editor { display:flex; flex-direction:column; min-height:0; min-width:0 }
+aside { width:clamp(206px,26vw,300px); background:var(--rail); padding:0 18px; border-right:1px solid var(--line) }
+.logo { display:flex; align-items:center; gap:11px; height:78px; flex-shrink:0; font-size:19px; font-weight:700; letter-spacing:-.6px; padding-left:6px }
+i { width:29px; height:31px; background:linear-gradient(90deg,#144c47 20%,#23736a 20%); border-radius:5px; position:relative; box-shadow:inset 0 -3px #9cc7b5 }
+i:after { content:""; position:absolute; background:#ffd699; width:6px; height:18px; top:0; right:6px; clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%) }
+#new { margin-bottom:12px }
+#search,form input { background:var(--paper); border-color:var(--line); min-width:0 }
+small { color:var(--dim); font-size:12px; font-weight:700; letter-spacing:1.1px; margin:25px 10px 10px; display:block }
+nav { scrollbar-width:thin; scrollbar-color:var(--line) transparent; overflow:auto; flex:1 }
+nav button { white-space:normal; text-align:left; display:block; width:100%; margin:2px 0; padding:10px }
+nav strong,nav span { display:block; overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+nav span { margin-top:4px; font-size:13px; color:var(--dim); font-weight:400 }
+.selected { color:var(--accent); background:var(--active) }
+.bottom,header,footer,.row,form { display:flex; align-items:center; gap:8px }
+.bottom { height:60px; justify-content:space-between; border-top:1px solid var(--line) }
+main,article,#editor,textarea { flex:1 }
+header,footer { padding:0 4%; color:var(--dim); flex-shrink:0 }
+header { height:70px; border-bottom:1px solid var(--line); font-size:14px }
+#crumb { margin-right:auto; overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+article { padding:4% 6% 0; overflow:auto }
+.cover { background:center/cover url('ridge.svg'); height:clamp(110px,24vh,215px); flex-shrink:0; border-radius:14px; margin-bottom:24px }
+h1,#title { font-size:clamp(26px,3.25vw,40px); font-weight:700; line-height:1.3; letter-spacing:-1px; margin:0 0 16px; width:100%; padding:0 }
+textarea,.reader p { line-height:1.9; color:var(--ink); padding:0; resize:none; white-space:pre-wrap; font-size:var(--size); min-height:125px; overflow-wrap:anywhere }
+textarea:focus,#title:focus { outline:none; border-bottom-color:var(--accent) }
+footer { height:48px; justify-content:space-between; border-top:1px solid var(--line); font-size:13px }
+#status,output { color:var(--accent) }
+output { display:block; font-size:22px; font-weight:600; margin-top:25px }
+dialog { padding:28px; width:min(415px,94vw); background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:18px; box-shadow:0 22px 60px #0c1f3340 }
+dialog::backdrop { background:#06152255 }
+h2 { margin:0 0 18px; font-size:23px }
+.row { justify-content:space-between; margin:18px 0 }
+dialog p { color:var(--dim) }
+dialog .primary,progress { width:100%; accent-color:var(--accent); margin-top:12px }
+.reader article { padding:6% }
+.reader small { margin:0 0 10px }
+.reader p { margin:0 }
+@media(max-width:780px) {
+  aside { width:178px; padding:0 8px }
+  .logo { font-size:16px }
+  header { gap:0; padding:0 2% }
+  header button { padding:8px }
+  #crumb { display:none }
+  header { justify-content:flex-end }
+}
+@media(max-width:550px) { aside { width:132px; padding:0 3px } .logo { font-size:13px } .logo i { display:none } .bottom { flex-wrap:wrap; height:auto } header { flex-wrap:wrap; height:auto } }

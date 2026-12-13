@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NetWiv Notes</title><link rel="stylesheet" href="notes.css">
+</head>
+<body>
+<aside>
+  <div class="logo"><i></i>NetWiv Notes</div>
+  <button id="new" class="primary" hidden></button>
+  <input id="search" type="search" hidden>
+  <small id="section"></small>
+  <nav></nav>
+  <div class="bottom"><button id="settings" hidden></button><button id="language"></button></div>
+</aside>
+<main>
+  <header><span id="crumb"></span><button id="tray" hidden></button><button id="import" hidden></button><button id="preview" hidden></button><button id="save" class="primary" hidden></button></header>
+  <article>
+    <div class="cover" role="img" aria-label="Mountains"></div>
+    <section id="welcome" hidden><h1>NetWiv Notes</h1><p id="intro"></p>
+      <form><input id="name" aria-label="Name" value="Ada"><button id="send" class="primary"></button></form>
+      <output id="reply"></output>
+    </section>
+    <section id="editor" hidden>
+      <input id="title" maxlength="100"><textarea id="body" maxlength="15890" spellcheck="false"></textarea>
+    </section>
+  </article>
+  <footer><span id="status" role="status">Connecting…</span><span id="length"></span></footer>
+</main>
+<dialog><div id="panel"></div></dialog>
+<script type="module" src="app.js"></script>
+</body></html>

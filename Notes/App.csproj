@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <NETWIV_REPO Condition="'$(NETWIV_REPO)' == ''">$(MSBuildProjectDirectory)/../../../NetWiv</NETWIV_REPO>
+    <AssemblyName>NetWivNotes</AssemblyName>
+  </PropertyGroup>
+  <Import Project="$(NETWIV_REPO)/src/NetWiv.Desktop.Sdk/buildTransitive/NetWiv.Desktop.Sdk.props" />
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">$(NETCoreSdkRuntimeIdentifier)</RuntimeIdentifier>
+    <DefineConstants Condition="'$(RuntimeIdentifier)' == 'win-x64'">$(DefineConstants);NETWIV_WINDOWS</DefineConstants>
+    <DefineConstants Condition="'$(RuntimeIdentifier)' == 'linux-x64'">$(DefineConstants);NETWIV_LINUX</DefineConstants>
+    <DefineConstants Condition="'$(RuntimeIdentifier)' == 'osx-arm64'">$(DefineConstants);NETWIV_MACOS</DefineConstants>
+    <PublishAot>false</PublishAot>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(NETWIV_REPO)/src/NetWiv.Desktop.Bindings/NetWiv.Desktop.Bindings.csproj" />
+    <ProjectReference Include="$(NETWIV_REPO)/src/NetWiv.Desktop.Services/NetWiv.Desktop.Services.csproj" />
+    <ProjectReference Include="$(NETWIV_REPO)/src/NetWiv.Desktop.Extensions/NetWiv.Desktop.Extensions.csproj" />
+    <ProjectReference Include="$(NETWIV_REPO)/src/NetWiv.Desktop/NetWiv.Desktop.csproj" />
+    <ProjectReference Include="$(NETWIV_REPO)/src/NetWiv.Desktop.Assets/NetWiv.Desktop.Assets.csproj" />
+    <ProjectReference Include="$(NETWIV_REPO)/src/NetWiv.Desktop.Windows/NetWiv.Desktop.Windows.csproj" Condition="'$(RuntimeIdentifier)' == 'win-x64'" />
+    <ProjectReference Include="$(NETWIV_REPO)/src/NetWiv.Desktop.Linux/NetWiv.Desktop.Linux.csproj" Condition="'$(RuntimeIdentifier)' == 'linux-x64'" />
+    <ProjectReference Include="$(NETWIV_REPO)/src/NetWiv.Desktop.MacOS/NetWiv.Desktop.MacOS.csproj" Condition="'$(RuntimeIdentifier)' == 'osx-arm64'" />
+    <ProjectReference Include="$(NETWIV_REPO)/src/NetWiv.Desktop.Sdk/NetWiv.Desktop.Sdk.csproj" ReferenceOutputAssembly="false" GlobalPropertiesToRemove="RuntimeIdentifier;SelfContained;PublishAot" />
+    <ProjectReference Include="$(NETWIV_REPO)/src/NetWiv.Desktop.Generators/NetWiv.Desktop.Generators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" GlobalPropertiesToRemove="RuntimeIdentifier;SelfContained;PublishAot" />
+  </ItemGroup>
+  <Import Project="$(NETWIV_REPO)/src/NetWiv.Desktop.Sdk/buildTransitive/NetWiv.Desktop.Sdk.targets" />
+  <Target Name="ValidateDesktopRid" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(RuntimeIdentifier)' != 'win-x64' and '$(RuntimeIdentifier)' != 'linux-x64' and '$(RuntimeIdentifier)' != 'osx-arm64'" Text="NetWiv supports win-x64, linux-x64 and osx-arm64." />
+  </Target>
+</Project>
