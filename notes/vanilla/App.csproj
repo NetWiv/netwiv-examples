@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <NETWIV_REPO Condition="'$(NETWIV_REPO)' == ''">$(MSBuildProjectDirectory)/../../../NetWiv</NETWIV_REPO>
+    <NETWIV_REPO Condition="'$(NETWIV_REPO)' == ''">$(MSBuildProjectDirectory)/../../../../NetWiv</NETWIV_REPO>
     <AssemblyName>NetWivNotes</AssemblyName>
   </PropertyGroup>
   <Import Project="$(NETWIV_REPO)/src/NetWiv.Desktop.Sdk/buildTransitive/NetWiv.Desktop.Sdk.props" />
@@ -16,6 +16,7 @@
     <PublishAot>false</PublishAot>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../shared/Program.cs" Link="Program.cs" />
     <ProjectReference Include="$(NETWIV_REPO)/src/NetWiv.Desktop.Bindings/NetWiv.Desktop.Bindings.csproj" />
     <ProjectReference Include="$(NETWIV_REPO)/src/NetWiv.Desktop.Services/NetWiv.Desktop.Services.csproj" />
     <ProjectReference Include="$(NETWIV_REPO)/src/NetWiv.Desktop.Extensions/NetWiv.Desktop.Extensions.csproj" />

@@ -1,9 +1,9 @@
 # NetWiv Notes
 
 Run one stage at a time with the NetWiv 0.4.0 source checkout, .NET 10 SDK and the system WebView. Set NETWIV_REPO to the absolute SDK
-checkout root if it is not at ../../../NetWiv relative to this directory.
+checkout root if it is not at ../../../../NetWiv relative to this directory.
 
-From Notes, run `dotnet run -c Release -- 7 en --demo`.
+From notes/vanilla, run `dotnet run -c Release -- 7 en --demo`.
 한국어 예제는 `dotnet run -c Release -- 7 ko --demo`로 실행하세요.
 
 | Stage | English | 한국어 |
@@ -30,4 +30,4 @@ because the final stage explicitly allows SQL from its WebView.
 7단계에서는 웹 화면에서 직접 SQL을 실행하므로 신뢰하는 앱 코드만 사용하세요.
 
 The bundled frontend modules in wwwroot/netwiv-desktop are from
-@netwiv/desktop 0.4.0. See LICENSE-APACHE and NOTICE for SDK licensing.
+@netwiv/desktop 0.4.0. See ../shared/LICENSE-APACHE and ../shared/NOTICE for SDK licensing.

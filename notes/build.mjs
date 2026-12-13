@@ -9,15 +9,16 @@ for (const ui of ['react','vue','svelte','angular','blazor']) {
   const root='generated/'+ui;
   const web=root+'/wwwroot';
   mkdirSync(root,{recursive:true});
-  cpSync('../Notes/wwwroot', web, {recursive:true});
-  for(const file of ['netwiv.conf.json','Program.cs','NOTICE','LICENSE-APACHE']) cpSync('../Notes/'+file,root+'/'+file);
-  let project=read('../Notes/App.csproj').replace('../../../NetWiv','../../../../../NetWiv');
+  cpSync('vanilla/wwwroot', web, {recursive:true});
+  for(const file of ['NOTICE','LICENSE-APACHE']) cpSync('shared/'+file,root+'/'+file);
+  cpSync('vanilla/netwiv.conf.json',root+'/netwiv.conf.json');
+  let project=read('vanilla/App.csproj').replace('../../../../NetWiv','../../../../../NetWiv').replace('../shared/Program.cs','../../shared/Program.cs');
   let html=read(web+'/index.html')
     .replace(/<section id="editor"[^]*?<\/section>/,'<section id="editor" hidden></section>')
     .replace('src="app.js"','src="mount.js"');
   const razor=ui==='blazor';
   if(razor) {
-    cpSync('Editor.razor',root+'/Editor.razor');
+    cpSync('blazor/Editor.razor',root+'/Editor.razor');
     project=project.replace('Microsoft.NET.Sdk"','Microsoft.NET.Sdk.Razor"')
       .replace('</Project>',`  <PropertyGroup><DefineConstants>$(DefineConstants);NOTES_RAZOR</DefineConstants></PropertyGroup>
   <ItemGroup><ProjectReference Include="$(NETWIV_REPO)/src/NetWiv.Desktop.Blazor/NetWiv.Desktop.Blazor.csproj" /></ItemGroup>
@@ -26,7 +27,7 @@ for (const ui of ['react','vue','svelte','angular','blazor']) {
     html=html.replace('<head>','<head><base href="/"><script type="module" src="/_netwiv/blazor.js"></script>');
   } else {
     await build({
-      entryPoints:[{react:'react.jsx',vue:'vue.js',angular:'generated/compiler/angular.js',svelte:'svelte.js'}[ui]],
+      entryPoints:[{react:'react/Editor.jsx',vue:'vue/Editor.js',angular:'generated/compiler/angular.js',svelte:'svelte/svelte.js'}[ui]],
       bundle:true,format:'esm',minify:true,outfile:web+'/editor.js',
       define:{'process.env.NODE_ENV':'"production"',ngDevMode:'false',__VUE_OPTIONS_API__:'true',__VUE_PROD_DEVTOOLS__:'false',__VUE_PROD_HYDRATION_MISMATCH_DETAILS__:'false'},
       plugins:[{name:'angular-linker',setup(builder){
